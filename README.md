@@ -28,7 +28,7 @@ The kit needs Android 7 (API 24). Liquid glass needs Android 13, and older phone
        include(":kit")
        project(":kit").projectDir = file("serenity-kit/kit")
 
-3. Add `implementation(project(":kit"))` to the app. The app's build brings the Android and Kotlin plugins, so the kit names no versions for them. It is made with Android Gradle plugin 8.7.3, Kotlin 2.0.21 and SDK 35.
+3. Add `implementation(project(":kit"))` to the app. The app's build brings the Android and Kotlin plugins, so the kit names no versions for them. It works with Android Gradle plugin 8.7.3 and Kotlin 2.0.21, and with 9.1.1 and 2.2.10, where Kotlin is built in. It is made with SDK 35.
 
 4. Hand over the look once, before anything is drawn. Override what your users can change and leave out the rest:
 

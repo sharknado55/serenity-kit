@@ -112,12 +112,21 @@ fun fit(text: AnnotatedString, style: TextStyle, wide: Float, tall: Float): Floa
 
 // Buttons and fields
 
+/** A button. A [strong] one has the colour [tint]. One that is not [enabled] is faint and can't be tapped. */
 @Composable
-fun Pill(text: String, modifier: Modifier = Modifier, strong: Boolean = false, plain: Boolean = false, onTap: () -> Unit) {
-    val accent = Kit.look.accent
-    val look = if (strong) Modifier.glass(28.dp, tint = accent) else if (plain) Modifier.background(Ink.well, RoundedCornerShape(28.dp)) else Modifier.glass(28.dp)
-    Box(modifier.tap(onTap = onTap).then(look).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 12.dp), Alignment.Center) {
-        Words(text, Type.body, color = if (strong) Ink.on(accent) else Color.White, align = TextAlign.Center, lines = 2)
+fun Pill(
+    text: String,
+    modifier: Modifier = Modifier,
+    strong: Boolean = false,
+    plain: Boolean = false,
+    enabled: Boolean = true,
+    tint: Color = Kit.look.accent,
+    onTap: () -> Unit,
+) {
+    val look = if (strong) Modifier.glass(28.dp, tint = tint) else if (plain) Modifier.background(Ink.well, RoundedCornerShape(28.dp)) else Modifier.glass(28.dp)
+    val faint = if (enabled) Modifier else Modifier.graphicsLayer { alpha = 0.4f }
+    Box(modifier.tap(enabled, onTap = onTap).then(faint).then(look).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 12.dp), Alignment.Center) {
+        Words(text, Type.body, color = if (strong) Ink.on(tint) else Color.White, align = TextAlign.Center, lines = 2)
     }
 }
 
